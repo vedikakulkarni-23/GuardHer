@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardHer - Women's Safety Wearable Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .pulse-animation { animation: pulse 2s infinite; }
+        .flash-animation { animation: flash 1s infinite; }
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen text-white">
+    <!-- Header -->
+    <header class="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">G</span>
+                </div>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">GuardHer</h1>
+            </div>
+            <div class="flex items-center space-x-2 text-sm">
+                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="text-green-400">Encrypted & Secure</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Demo Info Banner -->
+        <div class="bg-gradient-to-r from-pink-500/20 to-purple-500/20 border border-pink-500/30 rounded-lg p-4 mb-6">
+            <h2 class="text-lg font-semibold mb-2">🚨 Interactive Demo - Women's Safety Wearable</h2>
+            <p class="text-sm opacity-90">Experience how GuardHer empowers women with instant emergency alerts, live location sharing, and real-time visual evidence for rapid police response.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+            <!-- Watch Interface -->
+            <div class="lg:col-span-1">
+                <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-pink-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 1.414L10.586 9.5H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        GuardHer Watch
+                    </h3>
+                    
+                    <!-- Watch Display -->
+                    <div class="bg-black rounded-2xl p-4 mb-4 border-4 border-gray-700">
+                        <div class="bg-gray-900 rounded-xl p-4 text-center">
+                            <div class="text-xs text-gray-400 mb-2">12:34 PM</div>
+                            <div class="text-sm mb-4">Sarah M.</div>
+                            
+                            <!-- SOS Button -->
+                            <button id="sosButton" class="w-20 h-20 bg-gradient-to-r from-red-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg hover:from-red-600 hover:to-pink-700 transition-all duration-300 mx-auto mb-4 shadow-lg">
+                                SOS
+                            </button>
+                            
+                            <div class="text-xs text-gray-400">Press for Emergency</div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Mode Toggle -->
+                    <div class="mb-4">
+                        <label class="flex items-center justify-between">
+                            <span class="text-sm">Alert Mode:</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs" id="modeText">Silent</span>
+                                <button id="modeToggle" class="w-12 h-6 bg-gray-600 rounded-full relative transition-colors duration-300">
+                                    <div id="modeSlider" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300"></div>
+                                </button>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Status Display -->
+                    <div id="watchStatus" class="text-center p-3 rounded-lg bg-green-500/20 border border-green-500/30">
+                        <div class="text-green-400 text-sm">✓ Ready & Protected</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map & Police Interface -->
+            <div class="lg:col-span-2">
+                <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Live Emergency Response Dashboard
+                    </h3>
+
+                    <!-- Map Area -->
+                    <div class="bg-gray-800 rounded-lg h-64 mb-4 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-green-900/50"></div>
+                        
+                        <!-- Police Stations -->
+                        <div class="map-pin top-16 left-20">
+                            <div class="bg-blue-500 w-4 h-4 rounded-full border-2 border-white"></div>
+                            <div class="text-xs mt-1 text-center whitespace-nowrap">Police Station A</div>
+                        </div>
+                        
+                        <div class="map-pin top-32 right-24">
+                            <div class="bg-blue-500 w-4 h-4 rounded-full border-2 border-white"></div>
+                            <div class="text-xs mt-1 text-center whitespace-nowrap">Police Station B</div>
+                        </div>
+
+                        <!-- User Location (appears on alert) -->
+                        <div id="userLocation" class="map-pin top-24 left-1/2 hidden">
+                            <div class="bg-red-500 w-6 h-6 rounded-full border-2 border-white pulse-animation"></div>
+                            <div class="text-xs mt-1 text-center whitespace-nowrap text-red-400">Emergency Alert</div>
+                        </div>
+
+                        <div class="absolute bottom-2 left-2 text-xs text-gray-400">Live GPS Tracking</div>
+                    </div>
+
+                    <!-- Alert Panel -->
+                    <div id="alertPanel" class="hidden">
+                        <div class="bg-red-500/20 border border-red-500/50 rounded-lg p-4 mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-red-400 font-bold flex items-center">
+                                    <span class="w-3 h-3 bg-red-500 rounded-full mr-2 flash-animation"></span>
+                                    EMERGENCY ALERT ACTIVE
+                                </h4>
+                                <div class="text-xs text-gray-300">12:34:56 PM</div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <div class="text-sm mb-2">📍 Location: Downtown Plaza, 5th Street</div>
+                                    <div class="text-sm mb-2">👤 User: Sarah M.</div>
+                                    <div class="text-sm mb-2" id="alertModeDisplay">🔇 Mode: Silent Alert</div>
+                                </div>
+                                <div>
+                                    <div class="bg-gray-800 rounded p-2 text-center">
+                                        <div class="text-xs text-gray-400 mb-1">Live Camera Feed</div>
+                                        <div class="bg-gray-700 h-16 rounded flex items-center justify-center text-xs">
+                                            📹 Streaming Live Video
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Police Response Panel -->
+                    <div id="policePanel" class="hidden">
+                        <div class="bg-blue-500/20 border border-blue-500/50 rounded-lg p-4">
+                            <h4 class="text-blue-400 font-bold mb-3">Police Response Status</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center text-sm">
+                                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                            Unit 247: Dispatched (2 min ETA)
+                                        </div>
+                                        <div class="flex items-center text-sm">
+                                            <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                            Unit 156: En Route (4 min ETA)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm transition-colors">
+                                        Acknowledge
+                                    </button>
+                                    <button class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm transition-colors">
+                                        On-Site
+                                    </button>
+                                    <button class="bg-gray-600 hover:bg-gray-700 px-3 py-1 rounded text-sm transition-colors">
+                                        Resolved
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-6">
+                <div class="text-pink-400 text-2xl mb-3">⚡</div>
+                <h4 class="font-bold mb-2">Instant Alerts</h4>
+                <p class="text-sm opacity-80">One-button SOS sends immediate distress signals with GPS location to nearby police stations and guardians.</p>
+            </div>
+            
+            <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-6">
+                <div class="text-blue-400 text-2xl mb-3">📹</div>
+                <h4 class="font-bold mb-2">Live Visual Evidence</h4>
+                <p class="text-sm opacity-80">Automatic photo/video capture and broadcasting helps authorities understand situations and identify suspects quickly.</p>
+            </div>
+            
+            <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-6">
+                <div class="text-green-400 text-2xl mb-3">🔒</div>
+                <h4 class="font-bold mb-2">Encrypted & Secure</h4>
+                <p class="text-sm opacity-80">All data and alerts are encrypted to prevent false alarms and protect user privacy with military-grade security.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLoudMode = false;
+        let alertActive = false;
+        let currentStep = 0;
+
+        const sosButton = document.getElementById('sosButton');
+        const modeToggle = document.getElementById('modeToggle');
+        const modeSlider = document.getElementById('modeSlider');
+        const modeText = document.getElementById('modeText');
+        const watchStatus = document.getElementById('watchStatus');
+        const alertPanel = document.getElementById('alertPanel');
+        const policePanel = document.getElementById('policePanel');
+        const userLocation = document.getElementById('userLocation');
+        const alertModeDisplay = document.getElementById('alertModeDisplay');
+
+        // Create notification system
+        let notificationCount = 0;
+        const activeNotifications = [];
+
+        function showNotification(message, type = 'info', duration = 3000) {
+            const notification = document.createElement('div');
+            const notificationId = Date.now() + Math.random();
+            
+            // Calculate position based on existing notifications
+            const topPosition = 16 + (activeNotifications.length * 80);
+            
+            notification.className = `fixed right-4 z-50 p-4 rounded-lg border max-w-sm transform transition-all duration-500 translate-x-full backdrop-blur-sm`;
+            notification.style.top = `${topPosition}px`;
+            notification.setAttribute('data-notification-id', notificationId);
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-500/20', 'border-green-500/50', 'text-green-400');
+            } else if (type === 'warning') {
+                notification.classList.add('bg-yellow-500/20', 'border-yellow-500/50', 'text-yellow-400');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-500/20', 'border-red-500/50', 'text-red-400');
+            } else {
+                notification.classList.add('bg-blue-500/20', 'border-blue-500/50', 'text-blue-400');
+            }
+            
+            notification.innerHTML = `
+                <div class="flex items-start space-x-2">
+                    <div class="flex-shrink-0 mt-0.5">
+                        ${type === 'success' ? '✅' : type === 'warning' ? '⚠️' : type === 'error' ? '🚨' : 'ℹ️'}
+                    </div>
+                    <div class="text-sm">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            activeNotifications.push({ id: notificationId, element: notification });
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                    // Remove from active notifications array
+                    const index = activeNotifications.findIndex(n => n.id === notificationId);
+                    if (index > -1) {
+                        activeNotifications.splice(index, 1);
+                        // Reposition remaining notifications
+                        repositionNotifications();
+                    }
+                }, 500);
+            }, duration);
+        }
+
+        function repositionNotifications() {
+            activeNotifications.forEach((notif, index) => {
+                const newTop = 16 + (index * 80);
+                notif.element.style.top = `${newTop}px`;
+            });
+        }
+
+        // Mode toggle functionality
+        modeToggle.addEventListener('click', () => {
+            isLoudMode = !isLoudMode;
+            
+            if (isLoudMode) {
+                modeSlider.style.transform = 'translateX(24px)';
+                modeToggle.classList.remove('bg-gray-600');
+                modeToggle.classList.add('bg-red-500');
+                modeText.textContent = 'Loud';
+                showNotification('Alert mode changed to LOUD ALARM 🔊', 'warning');
+            } else {
+                modeSlider.style.transform = 'translateX(0)';
+                modeToggle.classList.remove('bg-red-500');
+                modeToggle.classList.add('bg-gray-600');
+                modeText.textContent = 'Silent';
+                showNotification('Alert mode changed to SILENT 🔇', 'info');
+            }
+        });
+
+        // SOS Button functionality
+        sosButton.addEventListener('click', () => {
+            if (!alertActive) {
+                activateAlert();
+            } else {
+                deactivateAlert();
+            }
+        });
+
+        function activateAlert() {
+            alertActive = true;
+            currentStep = 0;
+            
+            // Update button immediately
+            sosButton.textContent = 'ACTIVE';
+            sosButton.classList.add('pulse-animation');
+            sosButton.classList.add('bg-red-600');
+            
+            // Step 1: SOS Activated
+            showNotification('🚨 SOS BUTTON PRESSED! Emergency protocol activated', 'error', 4000);
+            
+            // Update watch status
+            watchStatus.innerHTML = '<div class="text-red-400 text-sm flash-animation">🚨 EMERGENCY ACTIVE</div>';
+            watchStatus.classList.remove('bg-green-500/20', 'border-green-500/30');
+            watchStatus.classList.add('bg-red-500/20', 'border-red-500/30');
+            
+            // Step 2: GPS Location (after 1 second)
+            setTimeout(() => {
+                userLocation.classList.remove('hidden');
+                showNotification('📍 GPS location detected and broadcasting to police stations', 'info', 4000);
+            }, 1000);
+            
+            // Step 3: Camera activation (after 2 seconds)
+            setTimeout(() => {
+                showNotification('📹 Live camera streaming activated - Recording surroundings', 'info', 4000);
+                alertPanel.classList.remove('hidden');
+                alertModeDisplay.textContent = isLoudMode ? '🔊 Mode: Loud Alarm ACTIVE' : '🔇 Mode: Silent Alert ACTIVE';
+                
+                // Update camera feed to show "LIVE"
+                const cameraFeed = alertPanel.querySelector('.bg-gray-700');
+                if (cameraFeed) {
+                    cameraFeed.innerHTML = '<div class="text-red-400 font-bold">🔴 LIVE STREAMING</div>';
+                    cameraFeed.classList.add('flash-animation');
+                }
+            }, 2000);
+            
+            // Step 4: Police notification (after 3 seconds)
+            setTimeout(() => {
+                showNotification('👮‍♀️ Alert sent to nearby police stations - Help is on the way!', 'success', 4000);
+                policePanel.classList.remove('hidden');
+            }, 3000);
+            
+            // Step 5: Police response (after 5 seconds)
+            setTimeout(() => {
+                showNotification('🚔 Police units dispatched - ETA 2-4 minutes', 'success', 4000);
+                
+                // Update police status to show active response
+                const policeStatus = policePanel.querySelector('.space-y-2');
+                if (policeStatus) {
+                    policeStatus.innerHTML = `
+                        <div class="flex items-center text-sm">
+                            <div class="w-3 h-3 bg-green-500 rounded-full mr-2 pulse-animation"></div>
+                            Unit 247: RESPONDING (2 min ETA) 🚔
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2 pulse-animation"></div>
+                            Unit 156: DISPATCHED (4 min ETA) 🚔
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                            Backup Unit: STANDBY 👮‍♀️
+                        </div>
+                    `;
+                }
+            }, 5000);
+
+            // Play alert sound if in loud mode
+            if (isLoudMode) {
+                showNotification('🔊 LOUD ALARM ACTIVATED - Deterring threats', 'warning', 3000);
+                playAlertSound();
+            }
+            
+            // Change button to show it can be stopped
+            setTimeout(() => {
+                sosButton.textContent = 'STOP';
+                showNotification('💡 Click STOP button to end emergency alert', 'info', 3000);
+            }, 6000);
+        }
+
+        function playAlertSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 1);
+                
+                // Repeat alarm sound
+                setTimeout(() => {
+                    if (alertActive && isLoudMode) {
+                        playAlertSound();
+                    }
+                }, 1500);
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function deactivateAlert() {
+            alertActive = false;
+            
+            showNotification('✅ Emergency alert STOPPED - All units notified', 'success', 4000);
+            
+            // Reset button
+            sosButton.textContent = 'SOS';
+            sosButton.classList.remove('pulse-animation', 'bg-red-600');
+            
+            // Reset status
+            watchStatus.innerHTML = '<div class="text-green-400 text-sm">✓ Ready & Protected</div>';
+            watchStatus.classList.remove('bg-red-500/20', 'border-red-500/30');
+            watchStatus.classList.add('bg-green-500/20', 'border-green-500/30');
+            
+            // Hide elements with delay for better UX
+            setTimeout(() => {
+                userLocation.classList.add('hidden');
+                alertPanel.classList.add('hidden');
+                policePanel.classList.add('hidden');
+                showNotification('🛡️ GuardHer is ready for protection again', 'info', 3000);
+            }, 2000);
+        }
+
+        // Add interactive hints
+        function showHints() {
+            setTimeout(() => {
+                if (!alertActive) {
+                    showNotification('💡 Try pressing the red SOS button to see the emergency system in action!', 'info', 5000);
+                }
+            }, 3000);
+            
+            setTimeout(() => {
+                if (!alertActive) {
+                    showNotification('🔄 Toggle between Silent and Loud modes using the switch below the watch', 'info', 4000);
+                }
+            }, 10000);
+        }
+
+        // Start hints when page loads
+        showHints();
+
+        // Add click feedback to all interactive elements
+        [sosButton, modeToggle].forEach(element => {
+            element.addEventListener('click', () => {
+                element.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e1a94ca7463a7b',t:'MTc1NTAxOTQxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
